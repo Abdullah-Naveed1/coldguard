@@ -1,0 +1,40 @@
+digraph Component {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.45, ranksep=0.7, pad=0.3, bgcolor="white",
+         label="ColdGuard — component diagram (runtime view)", labelloc=t, fontsize=18];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#F4F6F8", color="#5B6770"];
+  edge  [fontname="Helvetica", fontsize=9, color="#5B6770"];
+
+  users   [label="People\n(admin, regional manager,\nroom operator)\nSwagger UI / any HTTP client", shape=box, fillcolor="#FFF4E0", color="#C98A1A"];
+  consumers [label="Consuming systems\n(ERP, control room, SMS gateway)\nrole: Integration", fillcolor="#FFF4E0", color="#C98A1A"];
+  openmeteo [label="Open-Meteo public API\n(current + hourly forecast,\nmany coordinates per call)", fillcolor="#FDECEC", color="#B54040"];
+
+  subgraph cluster_app {
+    label="ColdGuard.Api process (ASP.NET Core 8)"; style="rounded,dashed"; color="#2E6DA4"; fontcolor="#2E6DA4"; fontsize=13;
+
+    api      [label="HTTP API\nControllers · JWT auth · role policies\nProblemDetails errors · rate limit (login)\nSwagger /swagger · /health", fillcolor="#E3EEF9", color="#2E6DA4"];
+    services [label="Application services\nRoom · Stock · Alert · Location\nProduct · User · Webhook\n(AccessScope row-level checks)", fillcolor="#E3EEF9", color="#2E6DA4"];
+    worker   [label="Scheduler\nWeatherIngestionWorker\n(BackgroundService, every N min)", fillcolor="#E8F5E9", color="#3B8B47"];
+    cycle    [label="WeatherCycleRunner\n1 batch call per ≤50 locations\nstore readings → evaluate → prune", fillcolor="#E8F5E9", color="#3B8B47"];
+    provider [label="Weather provider client\nOpenMeteoWeatherProvider | Simulated\n+ ResilienceHandler (timeout, retry,\nRetry-After, circuit breaker)", fillcolor="#E8F5E9", color="#3B8B47"];
+    engine   [label="Rule engine\nAlertEvaluationService (orchestrates)\nRuleEvaluator + AlertLifecycle\n(pure domain functions)", fillcolor="#FFF9DB", color="#B59A00"];
+    dispatcher [label="WebhookDispatchWorker\nsigned POST (HMAC-SHA256)\nretry with backoff", fillcolor="#F3E8FA", color="#7B3FA0"];
+    repos    [label="Repositories (Dapper)\nbehind interfaces\nDbSession = 1 connection +\ntransaction per scope", fillcolor="#E3EEF9", color="#2E6DA4"];
+  }
+
+  db [label="PostgreSQL 16\nmaster data · stock ledger · weather readings\nalerts · alert_events (outbox) · webhooks\nadvisory locks (single scheduler)", shape=cylinder, fillcolor="#EDE7F6", color="#5E35B1"];
+
+  users -> api [label="HTTPS + Bearer JWT"];
+  consumers -> api [label="GET /api/alerts\nGET /api/alerts/events?after=N\n(poll with cursor)"];
+  api -> services;
+  services -> repos;
+  services -> cycle [label="admin: run now", style=dashed];
+  worker -> cycle [label="tick"];
+  cycle -> provider [label="FetchAsync(locations)"];
+  provider -> openmeteo [label="GET /v1/forecast\n(batched, GMT, unix time)"];
+  cycle -> engine [label="EvaluateAllAsync"];
+  cycle -> repos [label="insert readings\nfetch status"];
+  engine -> repos [label="alerts + events\n(one tx per location)"];
+  repos -> db [label="SQL (Npgsql)"];
+  dispatcher -> repos [label="enqueue / due deliveries"];
+  dispatcher -> consumers [label="POST webhook\nX-ColdGuard-Signature", color="#7B3FA0", fontcolor="#7B3FA0"];
+}
