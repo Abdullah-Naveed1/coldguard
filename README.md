@@ -13,7 +13,8 @@ the API for other systems to consume.
 ## 1. Assembly status
 
 The group is assembling this repository member by member, so everyone commits their own part
-from their own account. **Until all parts are merged, `main` does not build yet** — the setup
+from their own account. **All five members' feature areas are merged; the shared composition
+and supporting files are still being added, so `main` does not build yet** — the setup
 instructions in section 6 describe the finished system.
 
 | Area | Owner | Status |
@@ -23,10 +24,11 @@ instructions in section 6 describe the finished system.
 | Alert endpoints & alert service | Hafiz Muhammad Abdullah | merged |
 | Weather ingestion, scheduler, resilience & component diagram | Athar Mehmood | merged |
 | Alert rule engine, evaluation service, unit tests & lifecycle diagram | Abdullah Naveed | merged |
-| Repositories (Dapper), DbSession, master data & stock | Sadia Nadeem | pending |
-| Webhooks, event feed, error handling, final docs | Hafiz Muhammad Abdullah | pending |
-| Shared composition (Program.cs, configuration, DI wiring, DTOs) | all | pending |
-| Specification & contribution documents | all | pending |
+| Repositories (Dapper), DbSession, master data, stock & layer diagram | Sadia Nadeem | merged |
+| Weather repository, admin/operations endpoints, DatabaseHealthCheck | Athar Mehmood | pending |
+| Webhooks (services, controller, dispatcher), error handling, final README & docs | Hafiz Muhammad Abdullah | pending |
+| Domain entities & enums, DTOs & contracts, mappings, Program.cs, DI wiring, configuration | all | pending |
+| Solution/build files, Docker files, specification & contribution documents | all | pending |
 
 ## 2. What the system does
 
@@ -62,6 +64,7 @@ never double-fetch or double-evaluate.
 |---|---|
 | Component view (runtime) | [`component.png`](docs/diagrams/component.png) |
 | Entity relationship diagram | [`erd.png`](docs/diagrams/erd.png) |
+| Layer view (projects & dependencies) | [`layers.png`](docs/diagrams/layers.png) |
 | Alert lifecycle state machine | [`alert-lifecycle.png`](docs/diagrams/alert-lifecycle.png) |
 
 **Layering** — dependencies point inwards; the Application layer never touches SQL or HTTP:
@@ -172,7 +175,7 @@ time-zone conversion.
 | `docs/SPECIFICATION.md` | scope, assumptions, data model, alerting rules, answers to every question in the brief, risks *(being assembled)* |
 | `CONTRIBUTIONS.md` | one-page statement of which member built which part *(being assembled)* |
 | `/swagger` | live API documentation, generated from the code |
-| `docs/diagrams/` | component, ERD and alert-lifecycle diagrams (PNG + SVG + `.dot` sources) |
+| `docs/diagrams/` | component, ERD, layer and alert-lifecycle diagrams (PNG + SVG + `.dot` sources) |
 
 ## 8. License
 
