@@ -1,0 +1,40 @@
+# Local development stack.
+#   docker compose up -d db        -> only PostgreSQL (then run the API with `dotnet run`)
+#   docker compose up --build      -> PostgreSQL + API on http://localhost:8080/swagger
+# Passwords here are throw-away development values for a database that only listens on your machine.
+# Copy .env.example to .env to change them; never reuse them anywhere real.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: coldguard
+      POSTGRES_USER: coldguard
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-coldguard_dev}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - coldguard-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coldguard -d coldguard"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__ColdGuard: Host=db;Port=5432;Database=coldguard;Username=coldguard;Password=${DB_PASSWORD:-coldguard_dev}
+      Jwt__SigningKey: ${JWT_SIGNING_KEY:?Set JWT_SIGNING_KEY in .env (at least 32 characters)}
+      Seed__AdminPassword: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      Seed__DemoPassword: ${DEMO_PASSWORD:?Set DEMO_PASSWORD in .env}
+      Weather__Provider: ${WEATHER_PROVIDER:-Simulated}
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  coldguard-db:
