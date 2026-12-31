@@ -10,6 +10,20 @@ the API for other systems to consume.
 
 ---
 
+## Live Demo
+
+Hosted on **Render** (Docker) with **Neon** (PostgreSQL):
+
+| Endpoint | Link |
+|---|---|
+| **Demo Frontend (Optional UI)** | https://coldguard-4c85.onrender.com/ |
+| **Swagger / OpenAPI** | https://coldguard-4c85.onrender.com/swagger |
+| **Health Check** | https://coldguard-4c85.onrender.com/health |
+
+> **Note:** On Render's free tier, the service sleeps after 15 minutes of inactivity. If it's asleep, the first request takes ~50 seconds to wake up.
+
+---
+
 ## 1. Assembly status
 
 The group assembled this repository member by member, with each member's parts committed
@@ -29,6 +43,7 @@ separately and shared cross-cutting, build, run, and documentation files merged 
 | Infrastructure services (`SystemClock`, `IdentityPasswordHasher`, `JwtTokenService`, `HttpWebhookSender`) | Malaika Usman & Hafiz Muhammad Abdullah | merged |
 | Domain entities & enums, DTOs & contracts, mappings, Program.cs, DI wiring, configuration | all | merged |
 | Solution/build files, Docker files, specification & contribution documents | all | merged |
+| Optional demo frontend (`src/ColdGuard.Api/wwwroot/`) | all | merged |
 
 ## 2. What the system does
 
