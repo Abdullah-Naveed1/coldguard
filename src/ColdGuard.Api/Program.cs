@@ -137,11 +137,12 @@ app.UseSwaggerUI(o =>
     o.DocumentTitle = "ColdGuard API";
     o.EnablePersistAuthorization();
 });
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
 
-app.MapGet("/", () => Results.Redirect("/swagger")).AllowAnonymous().ExcludeFromDescription();
 app.MapHealthChecks("/health", new HealthCheckOptions
 {
     ResultStatusCodes = { [HealthStatus.Degraded] = StatusCodes.Status200OK },

@@ -12,23 +12,23 @@ the API for other systems to consume.
 
 ## 1. Assembly status
 
-The group is assembling this repository member by member, so everyone commits their own part
-from their own account. **All five members' feature areas are merged; the shared composition
-and supporting files are still being added, so `main` does not build yet** — the setup
-instructions in section 6 describe the finished system.
+The group assembled this repository member by member, with each member's parts committed
+separately and shared cross-cutting, build, run, and documentation files merged collaboratively.
+**All project files are now merged on `main`.**
 
 | Area | Owner | Status |
 |---|---|:---:|
 | Database schema, migrations, seed data, ER diagram | Malaika Usman | merged |
 | Login, users, JWT, roles & access scope | Malaika Usman | merged |
 | Alert endpoints & alert service | Hafiz Muhammad Abdullah | merged |
-| Weather ingestion, scheduler, resilience & component diagram | Athar Mehmood | merged |
+| Weather ingestion, scheduler, resilience, component diagram & weather repository | Athar Mehmood | merged |
 | Alert rule engine, evaluation service, unit tests & lifecycle diagram | Abdullah Naveed | merged |
 | Repositories (Dapper), DbSession, master data, stock & layer diagram | Sadia Nadeem | merged |
-| Weather repository, admin/operations endpoints, DatabaseHealthCheck | Athar Mehmood | pending |
-| Webhooks (services, controller, dispatcher), error handling, final README & docs | Hafiz Muhammad Abdullah | pending |
-| Domain entities & enums, DTOs & contracts, mappings, Program.cs, DI wiring, configuration | all | pending |
-| Solution/build files, Docker files, specification & contribution documents | all | pending |
+| Admin/operations endpoints, DatabaseHealthCheck | Athar Mehmood | merged |
+| Webhook endpoints, dispatcher, services, error handling (RFC 7807), repositories for alerts & webhooks | Hafiz Muhammad Abdullah | merged |
+| Infrastructure services (`SystemClock`, `IdentityPasswordHasher`, `JwtTokenService`, `HttpWebhookSender`) | Malaika Usman & Hafiz Muhammad Abdullah | merged |
+| Domain entities & enums, DTOs & contracts, mappings, Program.cs, DI wiring, configuration | all | merged |
+| Solution/build files, Docker files, specification & contribution documents | all | merged |
 
 ## 2. What the system does
 
@@ -112,8 +112,6 @@ Design highlights, enforced by the database as well as the code:
 
 ## 6. Getting started
 
-> **Note:** as per section 1, this applies once all group parts are merged.
-
 **Prerequisites:** .NET SDK 8.0+ · PostgreSQL 13+ (16 recommended) or Docker Desktop.
 
 ### 6.1 Create the database
@@ -153,9 +151,7 @@ dotnet user-secrets set "Seed:AdminPassword" "<admin password, 10+ characters>"
 dotnet run    # from src/ColdGuard.Api
 ```
 
-Open <http://localhost:5080/swagger>, sign in via `POST /api/auth/login`, click **Authorize**, and
-go. In Development a weather **simulator** is enabled (offline, demo-controllable); set
-`Weather:Provider=OpenMeteo` to use the real provider.
+Open <http://localhost:5080> for the **optional demo UI** (static HTML/CSS/JS served from `src/ColdGuard.Api/wwwroot/`) or <http://localhost:5080/swagger> for the live OpenAPI documentation. Sign in via the UI or `POST /api/auth/login` (in Swagger, click **Authorize**). In Development a weather **simulator** is enabled (offline, demo-controllable); set `Weather:Provider=OpenMeteo` to use the real provider.
 
 ### 6.4 Tests
 
@@ -172,8 +168,8 @@ time-zone conversion.
 
 | Document | What it is |
 |---|---|
-| `docs/SPECIFICATION.md` | scope, assumptions, data model, alerting rules, answers to every question in the brief, risks *(being assembled)* |
-| `CONTRIBUTIONS.md` | one-page statement of which member built which part *(being assembled)* |
+| `docs/SPECIFICATION.md` | scope, assumptions, data model, alerting rules, answers to every question in the brief, risks |
+| `CONTRIBUTIONS.md` | one-page statement of which member built which part |
 | `/swagger` | live API documentation, generated from the code |
 | `docs/diagrams/` | component, ERD, layer and alert-lifecycle diagrams (PNG + SVG + `.dot` sources) |
 

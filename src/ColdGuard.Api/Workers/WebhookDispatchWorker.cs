@@ -4,6 +4,7 @@ using Microsoft.Extensions.Options;
 
 namespace ColdGuard.Api;
 
+/// <summary>Polls the alert_events outbox and pushes new events to webhook subscribers.</summary>
 public sealed class WebhookDispatchWorker(IServiceScopeFactory scopes, IOptionsMonitor<WebhookOptions> options, ILogger<WebhookDispatchWorker> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)

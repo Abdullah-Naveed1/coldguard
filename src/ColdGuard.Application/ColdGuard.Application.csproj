@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\ColdGuard.Domain\ColdGuard.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Only the Options and Logging abstractions are used; they ship inside the ASP.NET Core shared
+         framework, so we reference that instead of pinning separate Microsoft.Extensions.* package versions. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>
