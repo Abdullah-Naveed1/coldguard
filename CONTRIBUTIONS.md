@@ -63,12 +63,12 @@
 - Specification: purpose, assumptions, design changes
 - Final testing and demonstration
 
-## Members
+## Signatures
 
-| No. | Name | Roll Number |
-|:---:|---|:---:|
-| 1 | Malaika Usman | BITF24M518 |
-| 2 | Sadia Nadeem | BITF24M523 |
-| 3 | Athar Mehmood | BITF24M510 |
-| 4 | Abdullah Naveed | BITF24M539 |
-| 5 | Hafiz Muhammad Abdullah | BITF24M515 |
+| No. | Name | Roll Number | Signature |
+|:---:|---|:---:|---|
+| 1 | Malaika Usman | BITF24M518 | |
+| 2 | Sadia Nadeem | BITF24M523 | |
+| 3 | Athar Mehmood | BITF24M510 | |
+| 4 | Abdullah Naveed | BITF24M539 | |
+| 5 | Hafiz Muhammad Abdullah | BITF24M515 | |

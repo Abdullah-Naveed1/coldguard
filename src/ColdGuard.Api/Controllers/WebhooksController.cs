@@ -1,4 +1,4 @@
-using ColdGuard.Application;
+﻿using ColdGuard.Application;
 using ColdGuard.Application.Contracts;
 using ColdGuard.Application.Services;
 using Microsoft.AspNetCore.Authorization;
