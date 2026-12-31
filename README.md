@@ -13,8 +13,8 @@ the API for other systems to consume.
 ## 1. Assembly status
 
 The group is assembling this repository member by member, so everyone commits their own part
-from their own account. **All five members' feature areas are merged; the shared composition
-and supporting files are still being added, so `main` does not build yet** — the setup
+from their own account. **Every member's own files are merged. What remains are the shared
+composition files (written together), so `main` does not build yet** — the setup
 instructions in section 6 describe the finished system.
 
 | Area | Owner | Status |
@@ -22,11 +22,11 @@ instructions in section 6 describe the finished system.
 | Database schema, migrations, seed data, ER diagram | Malaika Usman | merged |
 | Login, users, JWT, roles & access scope | Malaika Usman | merged |
 | Alert endpoints & alert service | Hafiz Muhammad Abdullah | merged |
-| Weather ingestion, scheduler, resilience & component diagram | Athar Mehmood | merged |
+| Weather ingestion, scheduler, resilience, component diagram & weather repository | Athar Mehmood | merged |
 | Alert rule engine, evaluation service, unit tests & lifecycle diagram | Abdullah Naveed | merged |
 | Repositories (Dapper), DbSession, master data, stock & layer diagram | Sadia Nadeem | merged |
-| Weather repository, admin/operations endpoints, DatabaseHealthCheck | Athar Mehmood | pending |
-| Webhooks (services, controller, dispatcher), error handling, final README & docs | Hafiz Muhammad Abdullah | pending |
+| Admin/operations endpoints, DatabaseHealthCheck | Athar Mehmood | merged |
+| Webhook services, error handling (RFC 7807), repositories for alerts & webhooks | Hafiz Muhammad Abdullah | merged |
 | Domain entities & enums, DTOs & contracts, mappings, Program.cs, DI wiring, configuration | all | pending |
 | Solution/build files, Docker files, specification & contribution documents | all | pending |
 
