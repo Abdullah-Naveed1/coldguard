@@ -12,10 +12,9 @@ the API for other systems to consume.
 
 ## 1. Assembly status
 
-The group is assembling this repository member by member, so everyone commits their own part
-from their own account. **Every member's own files are merged. What remains are the shared
-composition files (written together), so `main` does not build yet** — the setup
-instructions in section 6 describe the finished system.
+The group assembled this repository member by member, with each member's parts committed
+separately and shared cross-cutting, build, run, and documentation files merged collaboratively.
+**All project files are now merged on `main`.**
 
 | Area | Owner | Status |
 |---|---|:---:|
@@ -26,9 +25,10 @@ instructions in section 6 describe the finished system.
 | Alert rule engine, evaluation service, unit tests & lifecycle diagram | Abdullah Naveed | merged |
 | Repositories (Dapper), DbSession, master data, stock & layer diagram | Sadia Nadeem | merged |
 | Admin/operations endpoints, DatabaseHealthCheck | Athar Mehmood | merged |
-| Webhook services, error handling (RFC 7807), repositories for alerts & webhooks | Hafiz Muhammad Abdullah | merged |
-| Domain entities & enums, DTOs & contracts, mappings, Program.cs, DI wiring, configuration | all | pending |
-| Solution/build files, Docker files, specification & contribution documents | all | pending |
+| Webhook endpoints, dispatcher, services, error handling (RFC 7807), repositories for alerts & webhooks | Hafiz Muhammad Abdullah | merged |
+| Infrastructure services (`SystemClock`, `IdentityPasswordHasher`, `JwtTokenService`, `HttpWebhookSender`) | Malaika Usman & Hafiz Muhammad Abdullah | merged |
+| Domain entities & enums, DTOs & contracts, mappings, Program.cs, DI wiring, configuration | all | merged |
+| Solution/build files, Docker files, specification & contribution documents | all | merged |
 
 ## 2. What the system does
 
@@ -112,8 +112,6 @@ Design highlights, enforced by the database as well as the code:
 
 ## 6. Getting started
 
-> **Note:** as per section 1, this applies once all group parts are merged.
-
 **Prerequisites:** .NET SDK 8.0+ · PostgreSQL 13+ (16 recommended) or Docker Desktop.
 
 ### 6.1 Create the database
@@ -172,8 +170,8 @@ time-zone conversion.
 
 | Document | What it is |
 |---|---|
-| `docs/SPECIFICATION.md` | scope, assumptions, data model, alerting rules, answers to every question in the brief, risks *(being assembled)* |
-| `CONTRIBUTIONS.md` | one-page statement of which member built which part *(being assembled)* |
+| `docs/SPECIFICATION.md` | scope, assumptions, data model, alerting rules, answers to every question in the brief, risks |
+| `CONTRIBUTIONS.md` | one-page statement of which member built which part |
 | `/swagger` | live API documentation, generated from the code |
 | `docs/diagrams/` | component, ERD, layer and alert-lifecycle diagrams (PNG + SVG + `.dot` sources) |
 
