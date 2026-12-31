@@ -151,9 +151,7 @@ dotnet user-secrets set "Seed:AdminPassword" "<admin password, 10+ characters>"
 dotnet run    # from src/ColdGuard.Api
 ```
 
-Open <http://localhost:5080/swagger>, sign in via `POST /api/auth/login`, click **Authorize**, and
-go. In Development a weather **simulator** is enabled (offline, demo-controllable); set
-`Weather:Provider=OpenMeteo` to use the real provider.
+Open <http://localhost:5080> for the **optional demo UI** (static HTML/CSS/JS served from `src/ColdGuard.Api/wwwroot/`) or <http://localhost:5080/swagger> for the live OpenAPI documentation. Sign in via the UI or `POST /api/auth/login` (in Swagger, click **Authorize**). In Development a weather **simulator** is enabled (offline, demo-controllable); set `Weather:Provider=OpenMeteo` to use the real provider.
 
 ### 6.4 Tests
 
