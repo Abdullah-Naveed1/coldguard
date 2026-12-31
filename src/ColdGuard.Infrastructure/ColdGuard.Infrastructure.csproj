@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\ColdGuard.Application\ColdGuard.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Dapper" Version="2.1.35" />
+    <PackageReference Include="Npgsql" Version="8.0.5" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="7.1.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- SQL migrations travel inside the assembly, so a deployed app can always create its own schema. -->
+    <EmbeddedResource Include="Data\Migrations\*.sql" LogicalName="ColdGuard.Migrations.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
